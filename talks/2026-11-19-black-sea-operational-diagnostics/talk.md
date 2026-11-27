@@ -8,7 +8,7 @@ title: Diagnostics of the Black Sea Operational System
 author: Victor Mangeleer
 style: |
   .caption strong { color: #0072b2; }
-  section::after { content: attr(data-marpit-pagination) ' / 15'; }
+  section::after { content: attr(data-marpit-pagination) ' / 17'; }
   .appno { position: absolute; right: var(--margin); bottom: 24px; font-size: 12px; color: var(--primary); }
 ---
 
@@ -76,12 +76,12 @@ The forecast and the reanalysis are produced by the same numerical model (NEMO-B
 | Sea surface height, wind stress | surface | height: L3, L4 | $632$ | – | – |
 | Temperature, salinity | $59$ levels | L3, L4 | $632$ | floats ($15$), buoys and stations | $32\,160$; $23\,614$ |
 | Currents | $59$ levels | – | – | – | – |
-| Chlorophyll, oxygen | $59$ levels | chlorophyll: L3, L4 | $631$ | floats ($2$ BGC; $5$ with oxygen), buoys and stations | $4\,678$; $8\,018$ |
+| Chlorophyll, oxygen | $59$ levels | chlorophyll: L3, L4 | $631$ | floats ($2$ BGC; $5$ with oxygen), buoys and stations | $4\,678$; $7\,713$ |
 | Nitrate, phosphate, silicate, light | $59$ levels | – | – | – | – |
 
 </div>
 
-<div class="footnote">Days with satellite data, and in situ measurements as super-observations (daily means per platform, model cell and level). Atmospheric forcing: ERA5 for the reanalysis, ECMWF forecasts for the forecast. Assimilation: only the satellite chlorophyll, since 1997.</div>
+<div class="footnote">Days with satellite data, and in situ measurements as super-observations (daily means per platform, model cell and level). Atmospheric forcing: ERA5 for the reanalysis, ECMWF IFS forecasts for the forecast. Assimilation in the operational system: satellite chlorophyll every day, Argo oxygen when available (about once a week). Oxygen: broken sensors that keep a good quality flag removed.</div>
 
 ---
 
@@ -190,7 +190,30 @@ We compute these metrics for each of the $541$ runs, each variable, lead and reg
 
 ![](figures/insitu.png)
 
-<span class="caption"><b>Figure H.</b> Root mean square error where the target is the in situ observations, mean across runs (*standard deviation not shown*).</span>
+<span class="caption"><b>Figure H.</b> Root mean square error where the target is the in situ observations, mean across runs (*standard deviation not shown*). Oxygen without the broken sensors.</span>
+
+</div>
+
+---
+
+## Oxygen against the observations
+
+Our first oxygen error against the observations, about $60$ mmol m$^{-3}$, was inflated by *broken sensors that keep a good quality flag*.
+
+- **Broken sensors**: two Romanian moorings read almost zero at the surface from spring 2026, two thirds of the squared error. A filter of physical plausibility removes them, and only $3\%$ of the data.
+- **A real error remains**: about $33$ mmol m$^{-3}$, a model error in the *oxycline* ($30$ to $100$ m), where oxygen falls from its surface value to zero.
+- **Forecast against reanalysis**: in the oxycline, the reanalysis has too much oxygen (its oxycline is too deep), while the forecast has almost no bias.
+- **Assimilation statistics** ($11.5$ mmol m$^{-3}$): one Argo profile a week, three quarters of its levels anoxic. A good check of the analysis, not a measure of the model.
+
+---
+
+<!-- _class: result -->
+
+<div class="fig">
+
+![](figures/oxygen_layers.png)
+
+<span class="caption"><b>Figure I.</b> **Oxygen** against the in situ observations, by depth: root mean square error and bias over all leads of the $541$ runs. *The error sits in the oxycline*.</span>
 
 </div>
 
@@ -230,7 +253,7 @@ Our hypothesis: the forecast was *never recalibrated on the reanalysis*, so thei
 - **Continuous run**: lead $0$ of a run matches lead $1$ of the previous one (correlation $0.98$), Tuesdays included.
 - **Seasonal offset**: at the surface, $68\%$ of the squared error is a basin-wide bias, from $-0.9$ to $+3\,^\circ$C, likely built by the two forcings.
 - **Near saturation**: at lead $0$, the error already reaches $82\%$ of that of two unrelated fields.
-- **Reanalysis as truth?** Against the observations, the forecast sometimes beats the reanalysis (salinity, oxygen).
+- **Reanalysis as truth?** Against the observations, the forecast sometimes beats the reanalysis (salinity; oxygen, whose oxycline is too deep in the reanalysis).
 
 Is this gap expected? And is the reanalysis a *reliable ground truth* for the emulator?
 
@@ -255,7 +278,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/profile.png)
 
-<span class="caption"><b>Figure I.</b> Temperature RMSE and bias against the reanalysis by depth: *the same at leads $0$ and $10$* below $20$ m.</span>
+<span class="caption"><b>Figure J.</b> Temperature RMSE and bias against the reanalysis by depth: *the same at leads $0$ and $10$* below $20$ m.</span>
 
 </div>
 
@@ -276,7 +299,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/surface_variables.png)
 
-<span class="caption"><b>Figure J.</b> **Sea surface height and wind stress**: root mean square error where the target is the reanalysis, *mean and standard deviation* across runs.</span>
+<span class="caption"><b>Figure K.</b> **Sea surface height and wind stress**: root mean square error where the target is the reanalysis, *mean and standard deviation* across runs.</span>
 
 </div>
 
@@ -291,7 +314,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/region_uo.png)
 
-<span class="caption"><b>Figure K.</b> **Zonal current**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
+<span class="caption"><b>Figure L.</b> **Zonal current**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
 
 </div>
 
@@ -306,7 +329,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/region_vo.png)
 
-<span class="caption"><b>Figure L.</b> **Meridional current**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
+<span class="caption"><b>Figure M.</b> **Meridional current**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
 
 </div>
 
@@ -321,7 +344,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/region_PAR.png)
 
-<span class="caption"><b>Figure M.</b> **Light (PAR)**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
+<span class="caption"><b>Figure N.</b> **Light (PAR)**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
 
 </div>
 
@@ -336,7 +359,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/region_NOS.png)
 
-<span class="caption"><b>Figure N.</b> **Nitrate**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
+<span class="caption"><b>Figure O.</b> **Nitrate**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
 
 </div>
 
@@ -351,7 +374,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/region_PHO.png)
 
-<span class="caption"><b>Figure O.</b> **Phosphate**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
+<span class="caption"><b>Figure P.</b> **Phosphate**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
 
 </div>
 
@@ -366,7 +389,7 @@ We break down the temperature error against the reanalysis by depth, at leads $0
 
 ![](figures/region_SIO.png)
 
-<span class="caption"><b>Figure P.</b> **Silicate**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
+<span class="caption"><b>Figure Q.</b> **Silicate**: root mean square error where the target is the reanalysis, *mean and standard deviation* across the $541$ runs.</span>
 
 </div>
 
