@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 330" font-family="Inter,system-ui,sans-serif" font-size="15" fill="#111">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker>
+<pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f7f3ea"/><line x1="0" y1="0" x2="0" y2="8" stroke="#c9b48a" stroke-width="3"/></pattern>
+</defs>
+
+<rect x="28" y="4" width="1018" height="320" rx="10" fill="none" stroke="#9a9a9a" stroke-dasharray="3 4"/>
+<!-- Day labels -->
+<g font-size="14" fill="#52605a" text-anchor="middle">
+<text x="95" y="26">day t − 1</text><text x="255" y="24">t</text><text x="395" y="24">t + 1</text><text x="535" y="24">t + 2</text><text x="675" y="24">t + 3</text><text x="815" y="24">t + 4</text><text x="975" y="24">t + 5</text>
+</g>
+
+<!-- Known states -->
+<rect x="40" y="40" width="110" height="80" rx="6" fill="#e8f8ef" stroke="#2e9a63" stroke-width="2"/>
+<text x="95" y="77" text-anchor="middle" font-weight="600">known</text><text x="95" y="99" text-anchor="middle" font-style="italic">x</text>
+<rect x="920" y="40" width="110" height="80" rx="6" fill="#e8f8ef" stroke="#2e9a63" stroke-width="2"/>
+<text x="975" y="77" text-anchor="middle" font-weight="600">known</text><text x="975" y="99" text-anchor="middle" font-style="italic">x</text>
+
+<!-- Block of 5 holes -->
+<rect x="185" y="30" width="700" height="100" rx="10" fill="none" stroke="#2e9a63" stroke-dasharray="6 5"/>
+<g fill="#fff" stroke="#2e9a63" stroke-width="2" stroke-dasharray="7 5">
+<rect x="200" y="40" width="110" height="80" rx="6"/><rect x="340" y="40" width="110" height="80" rx="6"/><rect x="480" y="40" width="110" height="80" rx="6"/><rect x="620" y="40" width="110" height="80" rx="6"/><rect x="760" y="40" width="110" height="80" rx="6"/>
+</g>
+<g font-size="22" fill="#2e9a63" text-anchor="middle" font-weight="600"><text x="255" y="88">?</text><text x="395" y="88">?</text><text x="535" y="88">?</text><text x="675" y="88">?</text><text x="815" y="88">?</text></g>
+
+<!-- Arrows from the known states into the block -->
+<g stroke="#333" stroke-width="1.6"><line x1="150" y1="80" x2="183" y2="80" marker-end="url(#a)"/><line x1="920" y1="80" x2="887" y2="80" marker-end="url(#a)"/></g>
+
+<!-- Observations of the block days -->
+<g stroke="#b08a4a" stroke-width="2"><rect x="200" y="185" width="110" height="60" rx="6" fill="#f7f3ea"/><rect x="340" y="185" width="110" height="60" rx="6" fill="#f7f3ea"/><rect x="480" y="185" width="110" height="60" rx="6" fill="#f7f3ea"/><rect x="620" y="185" width="110" height="60" rx="6" fill="#f7f3ea"/><rect x="760" y="185" width="110" height="60" rx="6" fill="#f7f3ea"/></g>
+<g text-anchor="middle" font-size="14"><text x="255" y="212">observations</text><text x="255" y="232" font-style="italic">y</text><text x="395" y="212">observations</text><text x="395" y="232" font-style="italic">y</text><text x="535" y="212">observations</text><text x="535" y="232" font-style="italic">y</text><text x="675" y="212">observations</text><text x="675" y="232" font-style="italic">y</text><text x="815" y="212">observations</text><text x="815" y="232" font-style="italic">y</text></g>
+<g stroke="#b08a4a" stroke-width="1.6"><line x1="255" y1="183" x2="255" y2="134" marker-end="url(#a)"/><line x1="395" y1="183" x2="395" y2="134" marker-end="url(#a)"/><line x1="535" y1="183" x2="535" y2="134" marker-end="url(#a)"/><line x1="675" y1="183" x2="675" y2="134" marker-end="url(#a)"/><line x1="815" y1="183" x2="815" y2="134" marker-end="url(#a)"/></g>
+<text x="45" y="212" font-size="14" fill="#52605a">6 products:</text><text x="45" y="230" font-size="14" fill="#52605a">SST, SSS,</text><text x="45" y="248" font-size="14" fill="#52605a">wind, CHL</text>
+
+<!-- Masking -->
+<rect x="200" y="270" width="670" height="44" rx="6" fill="url(#h)" stroke="#b08a4a"/>
+<rect x="335" y="279" width="400" height="26" rx="4" fill="#fff"/>
+<text x="535" y="297" text-anchor="middle" font-size="14">observations hidden in half of the training examples</text>
+
+<!-- Processor -->
+<rect x="1080" y="40" width="200" height="205" rx="8" fill="#fff1d6" stroke="#c48a1c" stroke-width="2"/>
+<text x="1180" y="90" text-anchor="middle" font-weight="600" font-size="17">processor</text>
+<text x="1180" y="125" text-anchor="middle" font-size="14">5 block days,</text><text x="1180" y="145" text-anchor="middle" font-size="14">32 members,</text><text x="1180" y="165" text-anchor="middle" font-size="14">fair CRPS,</text><text x="1180" y="185" text-anchor="middle" font-size="14">in the latents of</text><text x="1180" y="205" text-anchor="middle" font-size="14">the autoencoders</text>
+<line x1="1048" y1="142" x2="1078" y2="142" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
